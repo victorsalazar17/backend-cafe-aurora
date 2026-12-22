@@ -38,7 +38,10 @@ const traerPerfilPorId = async(peticion, respuesta) => {
 const actualizarPerfil = async(peticion, respuesta) => {
     try {
         const perfilId = peticion.params.id
-        const { nombre, email, telefono, productoFavorito } = peticion.body
+        const nombre = peticion.body.nombre
+        const email = peticion.body.email
+        const telefono = peticion.body.telefono
+        const productoFavorito = peticion.body.productoFavorito
 
         const perfil = await Client.findByIdAndUpdate(
             perfilId,
