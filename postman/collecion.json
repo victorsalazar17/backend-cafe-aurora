@@ -1,0 +1,219 @@
+{
+  "info": {
+    "_postman_id": "552dd7b0-049e-4123-9bce-34306662c450",
+    "name": "Cafe Aurora - Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59359956",
+    "_collection_link": "https://go.postman.co/collection/59359956-552dd7b0-049e-4123-9bce-34306662c450?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Registrar Usuario",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nombre\": \"Juan Gomez\",\r\n    \"email\": \"juangomez@prueba.gmail.com\",\r\n    \"password\": \"#Clave123\",\r\n    \"telefono\": \"3111111111\",\r\n    \"productoFavorito\": \"Americano\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Iniciar Sesion",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"juanzapata@prueba.gmail.com\",\r\n    \"password\": \"#Clave123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Traer Perfiles",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0g3y}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/perfiles",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "perfiles"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Traer perfil por ID",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_11ol}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/perfil/6b2ab4621f22514f604d8ea7",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "perfil",
+            "6b2ab4621f22514f604d8ea7"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar Perfil",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_03gv}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nombre\": \"Juan Zapata\",\r\n    \"email\": \"juanzapata@prueba.gmail.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/perfil/6b2ab4621f22514f604d8ea7",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "perfil",
+            "6b2ab4621f22514f604d8ea7"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Perfil",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_181n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/perfil/6b2ab4621f22514f604d8ea7",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "perfil",
+            "6b2ab4621f22514f604d8ea7"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_11ol",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_03gv",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_181n",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0g3y",
+      "secret": true
+    }
+  ]
+}
